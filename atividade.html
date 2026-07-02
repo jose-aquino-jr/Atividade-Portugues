@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Os Lusíadas · Portal Acadêmico</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Pode me chamar de louco, mas enviar um .html foi genialidade. 
+         Ah, seja lá quem for, obrigado por estar olhando o código! -->
+
+    <style>
+        :root {
+            --primary: #0A192F;   
+            --secondary: #172A45;    
+            --accent: #C5A880;       
+            --accent-light: #F4EFE6; 
+            --text-main: #2C3E50;   
+            --bg-light: #F8FAFC;     
+            --card-bg: #FFFFFF;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: var(--bg-light);
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            color: var(--text-main);
+            line-height: 1.6;
+            padding: 0;
+        }
+
+        /* Header */
+        header {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 50px 20px;
+            text-align: center;
+            border-bottom: 5px solid var(--accent);
+            position: relative;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        header h1 {
+            font-family: 'Cinzel', serif;
+            font-size: 3rem;
+            letter-spacing: 4px;
+            color: #FFFFFF;
+            margin-bottom: 10px;
+        }
+
+        header h2 {
+            font-size: 1.2rem;
+            font-weight: 400;
+            color: var(--accent);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 30px;
+        }
+
+        /* Badge */
+        .student-badge {
+            display: inline-flex;
+            background: rgba(255, 255, 255, 0.07);
+            border: 1px solid rgba(197, 168, 128, 0.3);
+            border-radius: 50px;
+            padding: 10px 30px;
+            gap: 30px;
+            flex-wrap: wrap;
+            justify-content: center;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+
+        .badge-item {
+            font-size: 0.95rem;
+            letter-spacing: 0.5px;
+        }
+
+        .badge-item span {
+            color: var(--accent);
+            font-weight: 700;
+        }
+
+        /* Container Principal */
+        .container {
+            max-width: 1200px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        /* Grid de Imagens */
+        .image-showcase {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 20px;
+            margin-bottom: 50px;
+        }
+
+        .showcase-card {
+            background: var(--card-bg);
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+            border: 1px solid #E2E8F0;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .showcase-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 24px rgba(0,0,0,0.1);
+            border-color: var(--accent);
+        }
+
+        .showcase-card img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-bottom: 3px solid var(--accent-light);
+        }
+
+        .showcase-card p {
+            padding: 12px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            text-align: center;
+            color: var(--primary);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        /* Seções de Atividades */
+        .section-header {
+            font-family: 'Cinzel', serif;
+            font-size: 1.8rem;
+            color: var(--primary);
+            margin: 40px 0 20px 0;
+            padding-bottom: 10px;
+            border-bottom: 2px solid var(--accent);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        /* Bloco de Questões */
+        .qa-card {
+            background: var(--card-bg);
+            border-radius: 12px;
+            padding: 24px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+            border-left: 5px solid var(--primary);
+            border-top: 1px solid #EEF2F6;
+            border-right: 1px solid #EEF2F6;
+            border-bottom: 1px solid #EEF2F6;
+        }
+
+        .qa-card:hover {
+            border-left-color: var(--accent);
+            background: #FAFCFF;
+        }
+
+        .question-text {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 12px;
+        }
+
+        .answer-box {
+            background: #F1F5F9;
+            padding: 16px 20px;
+            border-radius: 8px;
+            color: #1E293B;
+            font-size: 1.05rem;
+            border-left: 3px solid var(--accent);
+        }
+
+        .answer-box i {
+            color: #475569;
+            font-style: italic;
+            display: block;
+            margin-top: 4px;
+        }
+
+        /* Rodapé Limpo */
+        footer {
+            background: var(--primary);
+            color: white;
+            text-align: center;
+            padding: 40px 20px;
+            margin-top: 60px;
+            border-top: 4px solid var(--accent);
+        }
+
+        footer .quote {
+            font-family: 'Cinzel', serif;
+            font-size: 1.3rem;
+            color: var(--accent);
+            margin-bottom: 15px;
+        }
+
+        footer p {
+            font-size: 0.85rem;
+            opacity: 0.7;
+            letter-spacing: 1px;
+        }
+
+        /* Responsividade */
+        @media (max-width: 768px) {
+            header h1 { font-size: 2.2rem; }
+            .student-badge { flex-direction: column; gap: 10px; border-radius: 20px; padding: 15px; }
+            .section-header { font-size: 1.4rem; }
+            .qa-card { padding: 16px; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Os Lusíadas</h1>
+        <h2>Análise Literária · Luís Vaz de Camões</h2>
+        
+        <div class="student-badge">
+            <div class="badge-item">ALUNO: <span>José Robério de Aquino Silva Junior</span></div>
+            <div class="badge-item">TURMA: <span>2DSEM1</span></div>
+            <div class="badge-item">RM: <span>250004</span></div>
+        </div>
+    </header>
+
+    <div class="container">
+
+        <div class="image-showcase">
+            <div class="showcase-card">
+                <img src="https://thumbs.dreamstime.com/b/retrato-de-luis-vaz-camoes-camoens-no-escudo-angola-106243231.jpg" alt="Retrato de Camões">
+                <p>Luís de Camões</p>
+            </div>
+            <div class="showcase-card">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/0/0d/Os_Lus%C3%ADadas.jpg" alt="Capa original Os Lusíadas">
+                <p>Edição Princeps (1572)</p>
+            </div>
+            <div class="showcase-card">
+                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSObdWGAnctr572dvKN2OEfI01PcbDRpYnly8BN9YUyNw&s=10" alt="Caravela portuguesa">
+                <p>Navegações Portuguesas</p>
+            </div>
+            <div class="showcase-card">
+                <img src="https://www.infoescola.com/wp-content/uploads/2013/02/Vasco-da-Gama_252138166.jpg" alt="Vasco da Gama">
+                <p>Vasco da Gama</p>
+            </div>
+        </div>
+
+        <h2 class="section-header">Atividade 1 · Síntese do Conteúdo</h2>
+
+        <div class="qa-card">
+            <div class="question-text">1. Cite um ponto importante do vídeo.</div>
+            <div class="answer-box">Camões foi um dos maiores escritores do Renascimento e escreveu uma das obras mais importantes da literatura portuguesa.</div>
+        </div>
+
+        <div class="qa-card">
+            <div class="question-text">2. Cite outro ponto importante.</div>
+            <div class="answer-box">Os Lusíadas conta a viagem de Vasco da Gama até a Índia e destaca as grandes navegações portuguesas.</div>
+        </div>
+
+        <div class="qa-card">
+            <div class="question-text">3. Cite mais um ponto importante.</div>
+            <div class="answer-box">Mesmo sendo difícil por causa da linguagem antiga, o professor explicou que a obra continua sendo muito importante.</div>
+        </div>
+
+
+        <h2 class="section-header">Atividade 2 · Análise Textual e Gramatical</h2>
+
+        <div class="qa-card">
+            <div class="question-text">1. Qual é a função do trecho entre parênteses?</div>
+            <div class="answer-box">Mostrar os motivos pelos quais as pessoas foram acompanhar a partida dos navegantes.</div>
+        </div>
+
+        <div class="qa-card">
+            <div class="question-text">2. Que figura de linguagem foi usada?</div>
+            <div class="answer-box">Hipérbole.</div>
+        </div>
+
+        <div class="qa-card">
+            <div class="question-text">3. Qual a importância dos adjetivos?</div>
+            <div class="answer-box">Eles mostram a tristeza das pessoas e a importância da cerimônia.</div>
+        </div>
+
+        <div class="qa-card">
+            <div class="question-text">4. Que versos mostram o sofrimento das mulheres?</div>
+            <div class="answer-box">
+                <i>"Ó filho, a quem eu tinha..."</i>
+                <i>"Ó doce e amado esposo..."</i>
+            </div>
+        </div>
+
+        <div class="qa-card">
+            <div class="question-text">5a. Coloque a frase em ordem direta.</div>
+            <div class="answer-box">As lágrimas banhavam a branca areia e se igualavam a ela in multidão.</div>
+        </div>
+
+        <div class="qa-card">
+            <div class="question-text">5b. O que significa multidão?</div>
+            <div class="answer-box">Grande quantidade de lágrimas.</div>
+        </div>
+
+        <div class="qa-card">
+            <div class="question-text">5c. Com que termo o verbo igualavam concorda?</div>
+            <div class="answer-box">Com a palavra lágrimas.</div>
+        </div>
+
+        <div class="qa-card">
+            <div class="question-text">5d. Qual é a figura de linguagem?</div>
+            <div class="answer-box">Metonímia.</div>
+        </div>
+
+        <div class="qa-card">
+            <div class="question-text">5e. Faça uma paráfrase.</div>
+            <div class="answer-box">Havia tantas lágrimas que a areia ficou molhada pelo choro das pessoas.</div>
+        </div>
+
+        <div class="qa-card">
+            <div class="question-text">6. Por que os navegadores não se despediram?</div>
+            <div class="answer-box">Porque a despedida poderia fazer eles desistirem da viagem por causa da emoção.</div>
+        </div>
+
+    </div>
+
+    <footer>
+        <div class="quote">“As armas e os barões assinalados…”</div>
+        <p>Atividade Escolar de Literatura · 2DSEM1 · Centro Paula Souza / Etec</p>
+    </footer>
+
+</body>
+</html>
